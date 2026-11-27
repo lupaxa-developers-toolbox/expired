@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
@@ -18,7 +18,7 @@ def test_version(capsys: pytest.CaptureFixture[str]) -> None:
 
 
 def test_expired(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    fixed = datetime(2025, 11, 6, 12, 0, 0, tzinfo=timezone.utc)
+    fixed = datetime(2025, 11, 6, 12, 0, 0, tzinfo=UTC)
 
     class _FrozenDateTime(datetime):
         @classmethod
@@ -31,10 +31,8 @@ def test_expired(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[
     assert capsys.readouterr().out.strip() == "expired"
 
 
-def test_time_only_compares_to_utc_now(
-    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
-    fixed = datetime(2025, 11, 6, 12, 0, 0, tzinfo=timezone.utc)
+def test_time_only_compares_to_utc_now(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    fixed = datetime(2025, 11, 6, 12, 0, 0, tzinfo=UTC)
 
     class _FrozenDateTime(datetime):
         @classmethod
@@ -48,7 +46,7 @@ def test_time_only_compares_to_utc_now(
 
 
 def test_not_expired(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    fixed = datetime(2025, 11, 6, 12, 0, 0, tzinfo=timezone.utc)
+    fixed = datetime(2025, 11, 6, 12, 0, 0, tzinfo=UTC)
 
     class _FrozenDateTime(datetime):
         @classmethod
@@ -74,11 +72,6 @@ def test_missing_time() -> None:
 
 
 def test_module_entry_version() -> None:
-    proc = subprocess.run(
-        [sys.executable, "-m", "lupaxa.expired", "--version"],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    proc = subprocess.run([sys.executable, "-m", "lupaxa.expired", "--version"], capture_output=True, text=True, check=False)
     assert proc.returncode == 0, proc.stderr
     assert __version__ in proc.stdout

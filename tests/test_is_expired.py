@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from lupaxa.expired.core import is_expired
 from lupaxa.expired.exceptions import ExpiredError
 
-FIXED_NOW = datetime(2025, 11, 6, 12, 0, 0, tzinfo=timezone.utc)
+FIXED_NOW = datetime(2025, 11, 6, 12, 0, 0, tzinfo=UTC)
 
 
 def test_expired_by_days() -> None:

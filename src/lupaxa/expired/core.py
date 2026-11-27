@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from .delta import make_delta
@@ -10,14 +10,7 @@ from .exceptions import ExpiredError
 from .parsing import parse_datetime
 
 
-def is_expired(
-    when: str | datetime,
-    *,
-    delta: timedelta | None = None,
-    now: datetime | None = None,
-    fmt: str | None = None,
-    **delta_kwargs: Any,
-) -> bool:
+def is_expired(when: str | datetime, *, delta: timedelta | None = None, now: datetime | None = None, fmt: str | None = None, **delta_kwargs: Any) -> bool:
     """Return True if ``when`` is older than ``(now - delta)``.
 
     With no ``delta`` and no keyword parts, ``delta`` is zero: ``when`` is
@@ -27,12 +20,12 @@ def is_expired(
     dt = parse_datetime(when, fmt=fmt)
 
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
+        dt = dt.replace(tzinfo=UTC)
 
     if now is None:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
     elif now.tzinfo is None:
-        now = now.replace(tzinfo=timezone.utc)
+        now = now.replace(tzinfo=UTC)
 
     if delta is None:
         if delta_kwargs:

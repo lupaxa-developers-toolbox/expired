@@ -8,12 +8,7 @@ from .constants import DEFAULT_FORMATS
 from .exceptions import ParseError
 
 
-def parse_datetime(
-    value: str | datetime,
-    *,
-    fmt: str | None = None,
-    formats: tuple[str, ...] | None = None,
-) -> datetime:
+def parse_datetime(value: str | datetime, *, fmt: str | None = None, formats: tuple[str, ...] | None = None) -> datetime:
     """Convert a string or datetime into a datetime.
 
     If ``value`` is already a datetime, it is returned as-is. If ``fmt`` is

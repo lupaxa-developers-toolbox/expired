@@ -9,29 +9,12 @@ from lupaxa.expired import __version__, is_expired, make_delta, parse_datetime
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        description="Check if a given timestamp has expired compared to now (UTC)."
-    )
-    parser.add_argument(
-        "--version",
-        action="store_true",
-        help="Show version information and exit.",
-    )
-    parser.add_argument(
-        "--time",
-        help="Timestamp to check (e.g. '2022-10-19 14:43:57.563803').",
-    )
-    parser.add_argument(
-        "--format",
-        help="Optional strptime() format to parse the time.",
-    )
+    parser = argparse.ArgumentParser(description="Check if a given timestamp has expired compared to now (UTC).")
+    parser.add_argument("--version", action="store_true", help="Show version information and exit.")
+    parser.add_argument("--time", help="Timestamp to check (e.g. '2022-10-19 14:43:57.563803').")
+    parser.add_argument("--format", help="Optional strptime() format to parse the time.")
     parser.add_argument("--years", type=int, default=0, help="Years to subtract from now.")
-    parser.add_argument(
-        "--months",
-        type=int,
-        default=0,
-        help="Months to subtract from now (30d each).",
-    )
+    parser.add_argument("--months", type=int, default=0, help="Months to subtract from now (30d each).")
     parser.add_argument("--weeks", type=int, default=0, help="Weeks to subtract from now.")
     parser.add_argument("--days", type=int, default=0, help="Days to subtract from now.")
     parser.add_argument("--hours", type=int, default=0, help="Hours to subtract from now.")
@@ -57,15 +40,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: failed to parse time: {exc}", file=sys.stderr)
         return 2
 
-    delta = make_delta(
-        years=args.years,
-        months=args.months,
-        weeks=args.weeks,
-        days=args.days,
-        hours=args.hours,
-        minutes=args.minutes,
-        seconds=args.seconds,
-    )
+    delta = make_delta(years=args.years, months=args.months, weeks=args.weeks, days=args.days, hours=args.hours, minutes=args.minutes, seconds=args.seconds)
 
     if is_expired(ts, delta=delta):
         print("expired")
